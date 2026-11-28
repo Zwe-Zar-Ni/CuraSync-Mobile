@@ -3,6 +3,10 @@ export type DoctorStatus =
 
 export type DoctorResource = {
   id: number;
+  name: string;
+  email: string;
+  phone_number: string;
+  profile_image: string;
   status: DoctorStatus;
   license_number: string;
   standard_consultation_fee: number;
@@ -10,14 +14,10 @@ export type DoctorResource = {
   total_patient_count: number;
   rating_count: number;
   average_rating: number;
+  // schedule_overrides: unknown[];
   specilizations: Specialization[];
   qualifications: Qualification[];
   schedules: Schedule[];
-  schedule_overrides: unknown[];
-  name: string;
-  email: string;
-  phone_number: string;
-  profile_image: string;
 };
 
 export type Specialization = {
@@ -25,7 +25,7 @@ export type Specialization = {
   name: string;
   description: string | null;
   icon_url: string | null;
-  doctors_count: number | null;
+  doctors?: DoctorResource[];
 };
 
 export interface Qualification {

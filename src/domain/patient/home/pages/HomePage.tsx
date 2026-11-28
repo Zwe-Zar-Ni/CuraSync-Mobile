@@ -1,31 +1,38 @@
-import { View } from 'react-native';
+import { View, Text } from 'react-native';
 import Heading from '../components/Heading';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import UpcomingConsultations from '../components/UpcomingConsultations';
 import Specializations from '../components/Specializations';
 import { FlashList } from '@shopify/flash-list';
-import { useGetDoctors } from '../queries';
 import DoctorCard from '../components/DoctorCard';
-import Services from '../components/Services';
+import { useGetSpecializationDetails } from '../queries';
+import { useState } from 'react';
+import UpcomingAppointments from '../components/UpcomingAppointments';
 
 const PatientHomePage = () => {
   const insets = useSafeAreaInsets();
-  const { data } = useGetDoctors();
+
+  const [selectedSpecialization, setSelectedSpecialization] = useState(1);
+  const { data: specialization } = useGetSpecializationDetails(
+    selectedSpecialization,
+  );
+
   return (
     <View
       className="flex-1 bg-background px-3"
       style={{ paddingTop: insets.top + 8 }}
     >
       <FlashList
-        data={data?.data}
+        data={specialization?.doctors}
         showsVerticalScrollIndicator={false}
         numColumns={2}
         ListHeaderComponent={() => (
           <>
             <Heading />
-            <UpcomingConsultations consultations={[]} />
-            <Services />
-            <Specializations />
+            <UpcomingAppointments />
+            <Specializations
+              selected={selectedSpecialization}
+              onSelect={setSelectedSpecialization}
+            />
           </>
         )}
         renderItem={({ item, index }) => (
@@ -34,6 +41,11 @@ const PatientHomePage = () => {
           </View>
         )}
         ListFooterComponent={() => <View className="h-12" />}
+        ListEmptyComponent={() => (
+          <View className="flex-row justify-center items-center py-12">
+            <Text className="text-text-primary">Empty List</Text>
+          </View>
+        )}
       />
     </View>
   );

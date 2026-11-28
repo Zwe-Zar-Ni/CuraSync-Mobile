@@ -1,11 +1,15 @@
-import { View, Text, Image } from 'react-native';
-import { Link } from 'expo-router';
+import { View, Text, Image, Pressable } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useGetSpecializations } from '../queries';
 import { FlashList } from '@shopify/flash-list';
 import Pulse from '@/assets/images/pulse.png';
 
-const Specializations = () => {
+type Props = {
+  selected: number;
+  onSelect: (id: number) => void;
+};
+
+const Specializations = ({ selected, onSelect }: Props) => {
   const { t } = useTranslation();
   const { data } = useGetSpecializations();
 
@@ -15,16 +19,16 @@ const Specializations = () => {
         <Text className="text-text-primary text-xl font-semibold">
           {t('home.doctors')}
         </Text>
-        <Link href="/patient/profile">
-          <Text className="text-primary font-medium">{t('home.seeAll')}</Text>
-        </Link>
       </View>
       <FlashList
         data={data}
         horizontal={true}
         showsHorizontalScrollIndicator={false}
         renderItem={({ item }) => (
-          <View className="px-2 py-1 mr-2 gap-2 flex-row items-center rounded-full border border-border bg-surface/50">
+          <Pressable
+            onPress={() => onSelect(item.id)}
+            className={`px-2 py-1 mr-2 gap-2 flex-row items-center rounded-full border border-border ${selected === item.id ? 'bg-primary/50' : 'bg-surface/50'}`}
+          >
             {item.icon_url && item.icon_url !== '' ? (
               <Image
                 src={item.icon_url}
@@ -43,7 +47,7 @@ const Specializations = () => {
               />
             )}
             <Text className="text-text-primary font-medium">{item.name}</Text>
-          </View>
+          </Pressable>
         )}
       />
     </View>

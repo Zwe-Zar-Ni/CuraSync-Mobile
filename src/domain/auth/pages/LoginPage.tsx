@@ -25,6 +25,7 @@ const LoginPage = () => {
     control,
     handleSubmit,
     formState: { errors, isSubmitting },
+    setError,
   } = useForm<LoginSchema>({
     resolver: zodResolver(LoginValidator),
     defaultValues: {
@@ -42,7 +43,8 @@ const LoginPage = () => {
         router.push('/doctor/home');
       },
       onError: (error) => {
-        console.log('error - ', error.data);
+        console.log(error);
+        setError('email', { message: error.data.message });
       },
     });
   };
