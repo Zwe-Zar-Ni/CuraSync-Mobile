@@ -1,0 +1,43 @@
+import { Appointment } from '@/common/types/appointment';
+import { View, Text } from 'react-native';
+import AppointmentStatusBadge from './AppointmentStatusBadge';
+import DoctorProfileImage from './DoctorProfileImage';
+
+type Props = {
+  appointment: Appointment;
+};
+
+const PatientAppointmentCard = ({ appointment }: Props) => {
+  return (
+    <View className="my-3 p-3 bg-surface rounded-xl">
+      <View className="flex-row gap-3">
+        <DoctorProfileImage
+          url={appointment.doctor?.profile_image}
+          className="w-18 h-18 rounded-lg"
+        />
+        <View className="flex-1">
+          <Text className="text-text-primary text-base font-medium">
+            {appointment.doctor.name}
+          </Text>
+          <Text className="text-text-primary text-xs font-normal">
+            {appointment.consultation_fee} MMK
+          </Text>
+          <Text className="text-text-primary text-sm font-medium mt-1">
+            {appointment.date}
+          </Text>
+          <Text className="text-text-primary text-sm font-normal">
+            {appointment.start_time} - {appointment.end_time}
+          </Text>
+        </View>
+        <View>
+          <AppointmentStatusBadge status={appointment.status} />
+        </View>
+      </View>
+      <Text className="mt-1 text-text-secondary font-normal text-sm">
+        {appointment.reason_for_visit}
+      </Text>
+    </View>
+  );
+};
+
+export default PatientAppointmentCard;
