@@ -2,7 +2,6 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { View, Text, Image, ScrollView, Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useGetDoctorDetails } from '../queries';
-import DoctorProfile from '@/assets/images/doctor-profile.png';
 import Pulse from '@/assets/images/pulse.png';
 import { Building2, CalendarDays, ChevronLeft } from 'lucide-react-native';
 import useTheme from '@/common/hooks/useTheme';
