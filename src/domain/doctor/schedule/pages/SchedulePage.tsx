@@ -2,7 +2,6 @@ import { FlashList } from '@shopify/flash-list';
 import useTheme from '@/common/hooks/useTheme';
 import { router } from 'expo-router';
 import {
-  CalendarOff,
   CalendarX,
   ChevronLeft,
   CircleDashedCheck,
@@ -23,12 +22,7 @@ const DoctorSchedulePage = () => {
   const { text } = useTheme();
   const { t } = useTranslation();
 
-  const {
-    data: schedules,
-    refetch,
-    isRefetching,
-    isPending,
-  } = useGetSchedules();
+  const { data: schedules, refetch, isRefetching } = useGetSchedules();
 
   const [isFormVisible, setIsFormVisible] = useState(false);
   const [selected, setSelected] = useState<Schedule | null>(null);

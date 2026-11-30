@@ -93,7 +93,7 @@ const AppointmentDetailsPage = () => {
           ListHeaderComponent={() => (
             <View className="mt-8">
               <Text className="text-text-primary text-lg font-medium">
-                History with doctor
+                Appointment History with doctor
               </Text>
             </View>
           )}

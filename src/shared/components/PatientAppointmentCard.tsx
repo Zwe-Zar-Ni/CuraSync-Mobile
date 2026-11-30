@@ -22,7 +22,9 @@ const PatientAppointmentCard = ({ appointment, doctor }: Props) => {
     >
       <View className="flex-row gap-3">
         <DoctorProfileImage
-          url={appointment.doctor?.profile_image}
+          url={
+            doctor ? doctor.profile_image : appointment.doctor?.profile_image
+          }
           className="w-18 h-18 rounded-lg"
         />
         <View className="flex-1">

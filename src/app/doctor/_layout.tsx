@@ -2,7 +2,7 @@ import useAuth from '@/common/hooks/useAuth';
 import useTheme from '@/common/hooks/useTheme';
 import { router, usePathname } from 'expo-router';
 import { TabList, Tabs, TabSlot, TabTrigger } from 'expo-router/ui';
-import { Calendar, Home, User } from 'lucide-react-native';
+import { Calendar, CalendarDays, Home, User } from 'lucide-react-native';
 import { Text, View } from 'react-native';
 
 const tabs = [
@@ -10,6 +10,11 @@ const tabs = [
     name: 'Home',
     href: '/doctor/home',
     icon: Home,
+  },
+  {
+    name: 'Appointments',
+    href: '/doctor/appointments',
+    icon: CalendarDays,
   },
   {
     name: 'Schedule',
