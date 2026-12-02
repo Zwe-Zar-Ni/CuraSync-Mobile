@@ -1,6 +1,6 @@
 import { httpClient } from '@/common/api/apiClient';
 import { PaginatedResponse } from '@/common/types';
-import { Appointment } from '@/common/types/appointment';
+import { Appointment, AppointmentStatus } from '@/common/types/appointment';
 import { AppointmentsByPatientResponse } from '../types';
 
 class AppointmentService {
@@ -26,6 +26,14 @@ class AppointmentService {
     const response = await httpClient.get<AppointmentsByPatientResponse>(
       `/doctors/appointments/history/${patient_id}`,
     );
+    return response.data;
+  }
+
+  //? IN_PROGRESS,COMPLETED,NO_SHOW
+  async updateAppointmentStatus(id: number, status: AppointmentStatus) {
+    const response = await httpClient.put<[]>(`/doctors/appointments/${id}`, {
+      status,
+    });
     return response.data;
   }
 }

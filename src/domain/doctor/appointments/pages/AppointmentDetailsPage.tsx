@@ -1,12 +1,6 @@
 import useTheme from '@/common/hooks/useTheme';
 import { router, useLocalSearchParams } from 'expo-router';
-import {
-  CalendarDays,
-  ChevronLeft,
-  Mail,
-  MapPin,
-  Phone,
-} from 'lucide-react-native';
+import { ChevronLeft } from 'lucide-react-native';
 import { View, Pressable, Text, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
@@ -14,166 +8,12 @@ import {
   useGetAppointmentsByPatient,
 } from '../queries';
 import DoctorAppointmentCard from '@/shared/components/DoctorAppointmentCard';
-import { Allergy, Condition, Contact } from '@/common/types/patient';
-import dayjs from 'dayjs';
 import { useState } from 'react';
-
-const PatientConditions = ({ conditions }: { conditions: Condition[] }) => {
-  const { text } = useTheme();
-  return (
-    <View className="mb-4">
-      <Text className="text-text-primary text-lg font-medium">Conditions</Text>
-      {conditions.length ? (
-        <View className="gap-2">
-          {conditions.map((condition) => (
-            <Pressable
-              className="bg-surface rounded-xl border border-border p-3"
-              key={condition.id}
-            >
-              <View className="flex-row items-center gap-3">
-                <Text className="flex-1 text-md font-medium text-text-primary">
-                  {condition.name}
-                </Text>
-                <View
-                  className={`border rounded-full px-2 py-0.5 border-border`}
-                >
-                  <Text className={`text-xs font-medium text-text-secondary`}>
-                    {condition.status}
-                  </Text>
-                </View>
-              </View>
-              {condition.diagnosis_date ? (
-                <View className="flex-row items-center gap-2 mt-1">
-                  <CalendarDays color={text.secondary} size={14} />
-                  <Text className="text-sm text-text-secondary">
-                    {dayjs(condition.diagnosis_date).format('MMM DD, YYYY')}
-                  </Text>
-                </View>
-              ) : null}
-              {condition.note ? (
-                <Text
-                  numberOfLines={2}
-                  className="text-sm text-text-secondary mt-1"
-                >
-                  {condition.note}
-                </Text>
-              ) : null}
-            </Pressable>
-          ))}
-        </View>
-      ) : (
-        <View className="flex-row justify-center items-center p-4 rounded-lg bg-surface/50 mt-1">
-          <Text className="text-text-secondary text-xs font-medium">
-            No Condition.
-          </Text>
-        </View>
-      )}
-    </View>
-  );
-};
-
-const PatientAllergies = ({ allergies }: { allergies: Allergy[] }) => {
-  return (
-    <View className="mb-4">
-      <Text className="text-text-primary text-lg font-medium">Allergies</Text>
-      {allergies.length ? (
-        <View className="gap-2">
-          {allergies.map((allergy) => (
-            <Pressable
-              className="bg-surface rounded-xl border border-border p-3"
-              key={allergy.id}
-            >
-              <View className="flex-row items-center gap-3">
-                <Text className="flex-1 text-md font-medium text-text-primary">
-                  {allergy.name}
-                </Text>
-                <View
-                  className={`border rounded-full px-2 py-0.5 border-border`}
-                >
-                  <Text className={`text-xs font-medium text-text-secondary`}>
-                    {allergy.severity}
-                  </Text>
-                </View>
-              </View>
-              {allergy.note ? (
-                <Text
-                  numberOfLines={2}
-                  className="text-sm text-text-secondary mt-2"
-                >
-                  {allergy.note}
-                </Text>
-              ) : null}
-            </Pressable>
-          ))}
-        </View>
-      ) : (
-        <View className="flex-row justify-center items-center p-4 rounded-lg bg-surface/50 mt-1">
-          <Text className="text-text-secondary text-xs font-medium">
-            No Allergy.
-          </Text>
-        </View>
-      )}
-    </View>
-  );
-};
-
-const PatientContacts = ({ contacts }: { contacts: Contact[] }) => {
-  const { text } = useTheme();
-  return (
-    <View className="mb-4">
-      <Text className="text-text-primary text-lg font-medium">Contacts</Text>
-      {contacts.length ? (
-        <View className="gap-2">
-          {contacts.map((contact) => (
-            <Pressable
-              className="bg-surface rounded-xl border border-border p-4"
-              key={contact.id}
-            >
-              <View className="flex-row items-center gap-3">
-                <Text className="flex-1 text-md font-medium text-text-primary">
-                  {contact.name}
-                </Text>
-              </View>
-              <View className="gap-2 mt-2">
-                <View className="flex-row items-center gap-2">
-                  <Phone color={text.secondary} size={16} />
-                  <Text className="text-sm text-text-secondary flex-1">
-                    {contact.phone_number}
-                  </Text>
-                </View>
-                {contact.email ? (
-                  <View className="flex-row items-center gap-2">
-                    <Mail color={text.secondary} size={16} />
-                    <Text className="text-sm text-text-secondary flex-1">
-                      {contact.email}
-                    </Text>
-                  </View>
-                ) : null}
-                {contact.address ? (
-                  <View className="flex-row items-center gap-2">
-                    <MapPin color={text.secondary} size={16} />
-                    <Text
-                      numberOfLines={2}
-                      className="text-sm text-text-secondary flex-1"
-                    >
-                      {contact.address}
-                    </Text>
-                  </View>
-                ) : null}
-              </View>
-            </Pressable>
-          ))}
-        </View>
-      ) : (
-        <View className="flex-row justify-center items-center p-4 rounded-lg bg-surface/50 mt-1">
-          <Text className="text-text-secondary text-xs font-medium">
-            No Contact.
-          </Text>
-        </View>
-      )}
-    </View>
-  );
-};
+import PatientConditions from '../components/PatientConditions';
+import PatientAllergies from '../components/PatientAllergies';
+import PatientContacts from '../components/PatientContacts';
+import Button from '@/shared/components/Button';
+import AppointmentFormSheet from '../components/AppointmentFormSheet';
 
 const AppointmentDetailsPage = () => {
   const { id } = useLocalSearchParams();
@@ -184,6 +24,7 @@ const AppointmentDetailsPage = () => {
   const { data: history } = useGetAppointmentsByPatient(data?.patient_id ?? 0);
 
   const [tab, setTab] = useState<'details' | 'history'>('details');
+  const [isFormVisible, setIsFormVisible] = useState(false);
 
   if (!data) {
     return <Text>No Appointment Found.</Text>;
@@ -194,6 +35,22 @@ const AppointmentDetailsPage = () => {
       className="flex-1 bg-background px-3"
       style={{ paddingTop: insets.top + 8 }}
     >
+      {data.status === 'CONFIRMED' ||
+      data.status === 'CHECKED_IN' ||
+      data.status === 'IN_PROGRESS' ? (
+        <View className="absolute bottom-6 w-full z-50 left-3">
+          <Button
+            onPress={() => setIsFormVisible(true)}
+            text="Update Status"
+            className="w-full"
+          />
+        </View>
+      ) : null}
+      <AppointmentFormSheet
+        id={Number(id)}
+        isVisible={isFormVisible}
+        onClose={() => setIsFormVisible(false)}
+      />
       <View>
         {router.canGoBack() ? (
           <Pressable onPress={() => router.back()} className="mb-4">
@@ -226,7 +83,7 @@ const AppointmentDetailsPage = () => {
           </Pressable>
         </View>
         {tab === 'details' ? (
-          <View className="mt-4">
+          <View className="mt-4 mb-16">
             <PatientConditions
               conditions={data.patient ? data.patient.conditions : []}
             />
@@ -238,7 +95,7 @@ const AppointmentDetailsPage = () => {
             />
           </View>
         ) : (
-          <View className="mt-4">
+          <View className="mt-4 mb-16">
             <Text className="text-text-primary text-lg font-medium">
               Appointment History with{' '}
               {data.patient?.name ?? history?.patient.name}
