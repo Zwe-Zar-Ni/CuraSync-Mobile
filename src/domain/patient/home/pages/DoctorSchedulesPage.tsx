@@ -11,13 +11,15 @@ import Button from '@/shared/components/Button';
 import { ChevronDown } from 'lucide-react-native';
 import { useState } from 'react';
 import dayjs from 'dayjs';
-import ScheduleDateSelection from '../components/doctors/ScheduleDateSelection';
 import { CreateAppointmentInput, ScheduleSlot } from '../types';
 import TextField from '@/shared/components/TextField';
+import ScheduleDateSelection from '../components/ScheduleDateSelection';
+import { useTranslation } from 'react-i18next';
 
 const DoctorSchedulesPage = () => {
   const { id } = useLocalSearchParams();
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
 
   const { data: doctor } = useGetDoctorDetails(Number(id));
   const mutation = useGenerateSlots(Number(id));
@@ -87,7 +89,9 @@ const DoctorSchedulesPage = () => {
             {doctor.standard_consultation_fee} MMK
           </Text>
           <Text className="text-text-primary font-normal text-sm">
-            Total Patients : {doctor.total_patient_count}
+            {t('booking.totalPatients', {
+              count: doctor.total_patient_count,
+            })}
           </Text>
         </View>
       </View>
@@ -101,7 +105,7 @@ const DoctorSchedulesPage = () => {
               ? dayjs(selectedSchedule.date).format('DD-MM-YYYY') +
                 ' ' +
                 selectedSchedule.time
-              : 'Select a Schedule'
+              : t('booking.selectSchedule')
           }
           variant="outline"
           className="rounded-xl"
@@ -111,7 +115,7 @@ const DoctorSchedulesPage = () => {
       {slots.length && selectedSchedule.id && selectedSchedule.date ? (
         <View className="mt-4">
           <Text className="text-text-primary font-semibold">
-            Please Select an available slot
+            {t('booking.selectSlot')}
           </Text>
           <View className="mt-2 flex-row gap-3 flex-wrap justify-center">
             {slots.map((slot) => (
@@ -128,13 +132,13 @@ const DoctorSchedulesPage = () => {
             ))}
           </View>
           <Text className="text-text-primary font-semibold mt-4">
-            Please describe reason for visit
+            {t('booking.reasonForVisit')}
           </Text>
           <TextField value={reason} onChangeText={(text) => setReason(text)} />
         </View>
       ) : null}
       <Button
-        text="Make Appointment"
+        text={t('booking.makeAppointment')}
         onPress={makeAppointment}
         className="mt-8"
         disabled={

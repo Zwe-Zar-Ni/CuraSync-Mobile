@@ -7,9 +7,11 @@ import DoctorCard from '../components/DoctorCard';
 import { useGetSpecializationDetails } from '../queries';
 import { useState } from 'react';
 import UpcomingAppointments from '../components/UpcomingAppointments';
+import { useTranslation } from 'react-i18next';
 
 const PatientHomePage = () => {
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
 
   const [selectedSpecialization, setSelectedSpecialization] = useState(1);
   const { data: specialization } = useGetSpecializationDetails(
@@ -43,7 +45,7 @@ const PatientHomePage = () => {
         ListFooterComponent={() => <View className="h-12" />}
         ListEmptyComponent={() => (
           <View className="flex-row justify-center items-center py-12">
-            <Text className="text-text-primary">Empty List</Text>
+            <Text className="text-text-primary">{t('home.emptyDoctors')}</Text>
           </View>
         )}
       />

@@ -10,6 +10,7 @@ import {
   setToken,
 } from '../utils/auth';
 import { router } from 'expo-router';
+import { toast } from '@backpackapp-io/react-native-toast';
 
 const BASE_URL = process.env.EXPO_PUBLIC_BASE_URL;
 const BASE_VERSION = process.env.EXPO_PUBLIC_BASE_VERSION;
@@ -117,7 +118,7 @@ httpClient.interceptors.response.use(
     }
 
     if (!isUnauthorized) {
-      console.warn(response?.data ?? 'Something went wrong');
+      toast.error(response?.data?.message ?? 'Something went wrong');
     }
     return Promise.reject(response ?? error);
   },

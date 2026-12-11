@@ -14,11 +14,13 @@ import PatientAllergies from '../components/PatientAllergies';
 import PatientContacts from '../components/PatientContacts';
 import Button from '@/shared/components/Button';
 import AppointmentFormSheet from '../components/AppointmentFormSheet';
+import { useTranslation } from 'react-i18next';
 
 const AppointmentDetailsPage = () => {
   const { id } = useLocalSearchParams();
   const insets = useSafeAreaInsets();
   const { text } = useTheme();
+  const { t } = useTranslation();
 
   const { data } = useGetAppointmentDetails(Number(id));
   const { data: history } = useGetAppointmentsByPatient(data?.patient_id ?? 0);
@@ -27,7 +29,7 @@ const AppointmentDetailsPage = () => {
   const [isFormVisible, setIsFormVisible] = useState(false);
 
   if (!data) {
-    return <Text>No Appointment Found.</Text>;
+    return <Text>{t('appointments.notFoundTitle')}</Text>;
   }
 
   return (
@@ -41,7 +43,7 @@ const AppointmentDetailsPage = () => {
         <View className="absolute bottom-6 w-full z-50 left-3">
           <Button
             onPress={() => setIsFormVisible(true)}
-            text="Update Status"
+            text={t('appointments.updateStatus')}
             className="w-full"
           />
         </View>
@@ -68,7 +70,7 @@ const AppointmentDetailsPage = () => {
             <Text
               className={`text-base font-normal ${tab === 'details' ? 'text-white' : 'text-text-secondary'}`}
             >
-              Details
+              {t('appointments.details')}
             </Text>
           </Pressable>
           <Pressable
@@ -78,7 +80,7 @@ const AppointmentDetailsPage = () => {
             <Text
               className={`text-base font-normal ${tab === 'history' ? 'text-white' : 'text-text-secondary'}`}
             >
-              History
+              {t('appointments.history')}
             </Text>
           </Pressable>
         </View>
@@ -97,8 +99,9 @@ const AppointmentDetailsPage = () => {
         ) : (
           <View className="mt-4 mb-16">
             <Text className="text-text-primary text-lg font-medium">
-              Appointment History with{' '}
-              {data.patient?.name ?? history?.patient.name}
+              {t('appointments.historyWith', {
+                name: data.patient?.name ?? history?.patient.name ?? '',
+              })}
             </Text>
             {history && history.appointments && history.appointments.length
               ? history.appointments

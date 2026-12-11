@@ -20,6 +20,16 @@ const AVAILABLE_STATUSES: AppointmentStatus[] = [
   'NO_SHOW',
 ];
 
+const STATUS_KEYS: Record<AppointmentStatus, string> = {
+  PENDING: 'appointmentStatus.pending',
+  CONFIRMED: 'appointmentStatus.confirmed',
+  CHECKED_IN: 'appointmentStatus.checkedIn',
+  IN_PROGRESS: 'appointmentStatus.inProgress',
+  COMPLETED: 'appointmentStatus.completed',
+  CANCELLED: 'appointmentStatus.cancelled',
+  NO_SHOW: 'appointmentStatus.noShow',
+};
+
 const AppointmentFormSheet = ({ isVisible, onClose, id }: Props) => {
   const { text } = useTheme();
   const { t } = useTranslation();
@@ -50,7 +60,7 @@ const AppointmentFormSheet = ({ isVisible, onClose, id }: Props) => {
       <View className="bg-background">
         <View className="relative bg-surface py-3 px-2 items-center">
           <Text className="text-md text-text-primary font-medium">
-            Update Appointment Status
+            {t('appointments.updateStatusTitle')}
           </Text>
           <View className="absolute top-3 right-4">
             <Pressable onPress={onClose}>
@@ -68,11 +78,7 @@ const AppointmentFormSheet = ({ isVisible, onClose, id }: Props) => {
               <Text
                 className={`text-base font-normal ${selectedStatus === status ? 'text-white' : 'text-text-primary'}`}
               >
-                {status
-                  .split('_')
-                  .join(' ')
-                  .toLowerCase()
-                  .replace(/\b\w/g, (c) => c.toUpperCase())}
+                {t(STATUS_KEYS[status])}
               </Text>
             </Pressable>
           ))}

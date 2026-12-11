@@ -1,3 +1,5 @@
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { Toasts } from '@backpackapp-io/react-native-toast';
 import { QueryClientProvider } from '@tanstack/react-query';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'react-native';
@@ -31,13 +33,16 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
-      <QueryClientProvider client={queryClient}>
-        <RootLayoutStack />
-        <StatusBar
-          barStyle={theme.includes('dark') ? 'light-content' : 'dark-content'}
-          animated={true}
-        />
-      </QueryClientProvider>
+      <GestureHandlerRootView>
+        <QueryClientProvider client={queryClient}>
+          <RootLayoutStack />
+          <StatusBar
+            barStyle={theme.includes('dark') ? 'light-content' : 'dark-content'}
+            animated={true}
+          />
+        </QueryClientProvider>
+        <Toasts />
+      </GestureHandlerRootView>
     </SafeAreaProvider>
   );
 }

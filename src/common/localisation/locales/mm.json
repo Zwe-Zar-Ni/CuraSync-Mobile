@@ -29,12 +29,10 @@
     "personalInformation": "ကိုယ်ရေးအချက်အလက်များ",
     "editPersonalInformation": "ကိုယ်ရေးအချက်အလက်များ ပြင်မည်",
     "updatePersonalDetails": "သင့်ကိုယ်ရေးအချက်အလက်များကို ပြောင်းလဲမည်",
-    "allergies": "ဓာတ်မတည့်မှုများ",
+    "allergies": "ဓာတ်မတည့်မှုများ",
     "conditions": "ကျန်းမာရေးအခြေအနေများ",
-
     "qualifications": "ဘွဲ့နှင့် အရည်အချင်းများ",
     "specializations": "အထူးကု ဘာသာရပ်များ",
-
     "settings": "ဆက်တင်",
     "language": "ဘာသာစကား",
     "theme": "အပြင်အဆင်",
@@ -46,12 +44,50 @@
   "home": {
     "greeting": "မင်္ဂလာပါ, {{name}}",
     "search": "ရှာဖွေမည်",
-    "upcomingConsultations": "လာမည့်ဆွေးနွေးကုသမှုများ",
+    "upcomingConsultations": "လာမည့် ဆွေးနွေးကုသမှုများ",
+    "upcomingAppointments": "လာမည့် ရက်ချိန်းများ",
+    "emptyDoctors": "ဆရာဝန် မရှိသေးပါ။",
     "seeAll": "အားလုံး",
     "doctors": "ဆရာဝန်များ",
-    "virtualVisit": "Online ",
-    "inPersonVisit": "In person",
+    "virtualVisit": "အွန်လိုင်း ဆွေးနွေးကုသမှု",
+    "inPersonVisit": "တိုက်ရိုက် ဆွေးနွေးကုသမှု",
     "view": "ကြည့်မည်"
+  },
+  "appointments": {
+    "title": "ရက်ချိန်းများ",
+    "details": "အသေးစိတ်",
+    "history": "မှတ်တမ်း",
+    "cancelAppointment": "ရက်ချိန်း ပယ်ဖျက်မည်",
+    "updateStatus": "အခြေအနေ မွမ်းမံမည်",
+    "updateStatusTitle": "ရက်ချိန်း အခြေအနေ မွမ်းမံမည်",
+    "historyWith": "{{name}} နှင့် ရက်ချိန်း မှတ်တမ်း",
+    "notFoundTitle": "ရက်ချိန်း ရှာမတွေ့ပါ",
+    "notFoundSubtitle": "သင်ရှာနေသော ရက်ချိန်း မရှိပါ။",
+    "goBack": "နောက်သို့ သွားမည်",
+    "noAllergies": "ဓာတ်မတည့်မှု မရှိပါ။",
+    "noConditions": "ကျန်းမာရေးအခြေအနေ မရှိပါ။",
+    "noContacts": "အဆက်အသွယ် မရှိပါ။"
+  },
+  "appointmentStatus": {
+    "pending": "Pending",
+    "confirmed": "Confirmed",
+    "checkedIn": "Checked In",
+    "inProgress": "In Progress",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "noShow": "No Show"
+  },
+  "booking": {
+    "selectAvailableDate": "ရနိုင်သော ရက်စွဲကို ရွေးချယ်ပါ",
+    "select": "ရွေးချယ်မည်",
+    "noActiveSchedule": "ဤဆရာဝန်တွင် ဖွင့်ထားသော အချိန်ဇယား မရှိပါ။",
+    "selectSchedule": "အချိန်ဇယား ရွေးချယ်ပါ",
+    "selectSlot": "ရနိုင်သော အချိန်ကွက်ကို ရွေးချယ်ပါ",
+    "reasonForVisit": "လာရောက်ရသည့် အကြောင်းအရင်းကို ဖော်ပြပါ",
+    "makeAppointment": "ရက်ချိန်း ယူမည်",
+    "makeAnAppointment": "ရက်ချိန်း ယူမည်",
+    "fee": "ကုသခ: {{amount}} MMK",
+    "totalPatients": "စုစုပေါင်း လူနာ: {{count}}"
   },
   "allergies": {
     "title": "ဓာတ်မတည့်မှုများ",
@@ -88,7 +124,6 @@
     "provisional": "ယာယီခန့်မှန်း",
     "refuted": "မရှိကြောင်း အတည်ပြုပြီး",
     "note": "မှတ်ချက်",
-
     "deleteTitle": "ကျန်းမာရေးအခြေအနေကို ဖျက်မလား။",
     "deleteMessage": "ဤကျန်းမာရေးအခြေအနေကို သင့်ပရိုဖိုင်မှ ဖယ်ရှားပါမည်။"
   },

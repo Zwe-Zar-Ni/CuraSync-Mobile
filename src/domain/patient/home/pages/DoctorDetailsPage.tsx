@@ -7,11 +7,13 @@ import { Building2, CalendarDays, ChevronLeft } from 'lucide-react-native';
 import useTheme from '@/common/hooks/useTheme';
 import Button from '@/shared/components/Button';
 import DoctorProfileImage from '@/shared/components/DoctorProfileImage';
+import { useTranslation } from 'react-i18next';
 
 const DoctorDetailsPage = () => {
   const { id } = useLocalSearchParams();
   const insets = useSafeAreaInsets();
   const { text } = useTheme();
+  const { t } = useTranslation();
 
   const { data: doctor } = useGetDoctorDetails(Number(id));
 
@@ -29,7 +31,7 @@ const DoctorDetailsPage = () => {
           onPress={() =>
             router.push(`/patient/home/doctors/${doctor.id}/schedules`)
           }
-          text="Make an Appointment"
+          text={t('booking.makeAnAppointment')}
           className="w-full"
         />
       </View>
@@ -50,10 +52,12 @@ const DoctorDetailsPage = () => {
             </View>
           </View>
           <Text className="text-text-secondary font-medium text-lg">
-            Fee : {doctor.standard_consultation_fee} MMK
+            {t('booking.fee', { amount: doctor.standard_consultation_fee })}
           </Text>
           <Text className="text-text-primary font-normal text-sm">
-            Total Patients : {doctor.total_patient_count}
+            {t('booking.totalPatients', {
+              count: doctor.total_patient_count,
+            })}
           </Text>
           <Text className="text-text-secondary font-normal text-sm">
             {doctor.bio}
@@ -61,7 +65,7 @@ const DoctorDetailsPage = () => {
         </View>
         <View className="mt-4">
           <Text className="text-lg font-semibold text-text-primary">
-            Specializations
+            {t('profile.specializations')}
           </Text>
           <View className="flex-row flex-wrap gap-4">
             {doctor.specilizations.map((spec) => (
@@ -95,7 +99,7 @@ const DoctorDetailsPage = () => {
         </View>
         <View className="mt-4 mb-24">
           <Text className="text-lg font-semibold text-text-primary">
-            Qaulifications
+            {t('profile.qualifications')}
           </Text>
           {doctor.qualifications.map((qual) => (
             <View

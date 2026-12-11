@@ -1,13 +1,18 @@
 import useTheme from '@/common/hooks/useTheme';
 import { Contact } from '@/common/types/patient';
 import { Mail, MapPin, Phone } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
 import { View, Text } from 'react-native';
 
 const PatientContacts = ({ contacts }: { contacts: Contact[] }) => {
   const { text } = useTheme();
+  const { t } = useTranslation();
+
   return (
     <View className="mb-4">
-      <Text className="text-text-primary text-lg font-medium">Contacts</Text>
+      <Text className="text-text-primary text-lg font-medium">
+        {t('contacts.title')}
+      </Text>
       {contacts.length ? (
         <View className="gap-2">
           {contacts.map((contact) => (
@@ -53,7 +58,7 @@ const PatientContacts = ({ contacts }: { contacts: Contact[] }) => {
       ) : (
         <View className="flex-row justify-center items-center p-4 rounded-lg bg-surface/50 mt-1">
           <Text className="text-text-secondary text-xs font-medium">
-            No Contact.
+            {t('appointments.noContacts')}
           </Text>
         </View>
       )}

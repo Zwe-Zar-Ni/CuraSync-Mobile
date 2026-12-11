@@ -3,9 +3,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useGetAppointments } from '../queries';
 import { FlashList } from '@shopify/flash-list';
 import PatientAppointmentCard from '@/shared/components/PatientAppointmentCard';
+import { useTranslation } from 'react-i18next';
 
 const AppointmentsPage = () => {
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
 
   const { data } = useGetAppointments();
 
@@ -15,7 +17,7 @@ const AppointmentsPage = () => {
       style={{ paddingTop: insets.top + 8 }}
     >
       <Text className="text-text-primary text-xl font-semibold">
-        Appointments
+        {t('appointments.title')}
       </Text>
       <FlashList
         data={data ? data.data : []}

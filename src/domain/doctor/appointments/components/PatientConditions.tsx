@@ -1,14 +1,30 @@
 import useTheme from '@/common/hooks/useTheme';
-import { Condition } from '@/common/types/patient';
+import { Condition, ConditionStatus } from '@/common/types/patient';
 import dayjs from 'dayjs';
 import { CalendarDays } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
 import { View, Text } from 'react-native';
+
+const CONDITION_STATUS_KEYS: Record<ConditionStatus, string> = {
+  ACTIVE: 'conditions.active',
+  INACTIVE: 'conditions.inactive',
+  RESOLVED: 'conditions.resolved',
+  REMISSION: 'conditions.remission',
+  RECURRENCE: 'conditions.recurrence',
+  CONFIRMED: 'conditions.confirmed',
+  PROVISIONAL: 'conditions.provisional',
+  REFUTED: 'conditions.refuted',
+};
 
 const PatientConditions = ({ conditions }: { conditions: Condition[] }) => {
   const { text } = useTheme();
+  const { t } = useTranslation();
+
   return (
     <View className="mb-4">
-      <Text className="text-text-primary text-lg font-medium">Conditions</Text>
+      <Text className="text-text-primary text-lg font-medium">
+        {t('conditions.title')}
+      </Text>
       {conditions.length ? (
         <View className="gap-2">
           {conditions.map((condition) => (
@@ -24,7 +40,7 @@ const PatientConditions = ({ conditions }: { conditions: Condition[] }) => {
                   className={`border rounded-full px-2 py-0.5 border-border`}
                 >
                   <Text className={`text-xs font-medium text-text-secondary`}>
-                    {condition.status}
+                    {t(CONDITION_STATUS_KEYS[condition.status])}
                   </Text>
                 </View>
               </View>
@@ -50,7 +66,7 @@ const PatientConditions = ({ conditions }: { conditions: Condition[] }) => {
       ) : (
         <View className="flex-row justify-center items-center p-4 rounded-lg bg-surface/50 mt-1">
           <Text className="text-text-secondary text-xs font-medium">
-            No Condition.
+            {t('appointments.noConditions')}
           </Text>
         </View>
       )}

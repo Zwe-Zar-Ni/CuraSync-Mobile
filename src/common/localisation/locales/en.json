@@ -31,10 +31,8 @@
     "updatePersonalDetails": "Update your personal details",
     "allergies": "Allergies",
     "conditions": "Conditions",
-
     "qualifications": "Qualifications",
     "specializations": "Specializations",
-
     "settings": "Settings",
     "language": "Language",
     "theme": "Theme",
@@ -47,11 +45,49 @@
     "greeting": "Hello, {{name}}",
     "search": "Search",
     "upcomingConsultations": "Upcoming Consultations",
+    "upcomingAppointments": "Upcoming Appointments",
+    "emptyDoctors": "No doctors available yet.",
     "seeAll": "See All",
     "doctors": "Doctors",
     "virtualVisit": "Virtual Visit",
     "inPersonVisit": "In-person Visit",
     "view": "View"
+  },
+  "appointments": {
+    "title": "Appointments",
+    "details": "Details",
+    "history": "History",
+    "cancelAppointment": "Cancel Appointment",
+    "updateStatus": "Update Status",
+    "updateStatusTitle": "Update Appointment Status",
+    "historyWith": "Appointment History with {{name}}",
+    "notFoundTitle": "Appointment not found",
+    "notFoundSubtitle": "The appointment you are looking for does not exist.",
+    "goBack": "Go Back",
+    "noAllergies": "No Allergy.",
+    "noConditions": "No Condition.",
+    "noContacts": "No Contact."
+  },
+  "appointmentStatus": {
+    "pending": "Pending",
+    "confirmed": "Confirmed",
+    "checkedIn": "Checked In",
+    "inProgress": "In Progress",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "noShow": "No Show"
+  },
+  "booking": {
+    "selectAvailableDate": "Select Available Date",
+    "select": "Select",
+    "noActiveSchedule": "This doctor has no active schedule.",
+    "selectSchedule": "Select a Schedule",
+    "selectSlot": "Please select an available slot",
+    "reasonForVisit": "Please describe the reason for visit",
+    "makeAppointment": "Make Appointment",
+    "makeAnAppointment": "Make an Appointment",
+    "fee": "Fee: {{amount}} MMK",
+    "totalPatients": "Total Patients: {{count}}"
   },
   "allergies": {
     "title": "Allergies",
