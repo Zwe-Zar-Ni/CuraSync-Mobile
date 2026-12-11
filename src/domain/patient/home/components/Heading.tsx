@@ -4,11 +4,16 @@ import { router } from 'expo-router';
 import { Bell, Search } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { View, Text, Pressable } from 'react-native';
+import HeadingLoader from './loaders/HeadingLoader';
 
 const Heading = () => {
   const { t } = useTranslation();
   const { text } = useTheme();
-  const { user } = useAuth();
+  const { user, isLoading } = useAuth();
+
+  if (isLoading) {
+    return <HeadingLoader />;
+  }
 
   return (
     <View>

@@ -1,22 +1,49 @@
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 import Heading from '../components/Heading';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Specializations from '../components/Specializations';
 import { FlashList } from '@shopify/flash-list';
-import DoctorCard from '../components/DoctorCard';
 import { useGetSpecializationDetails } from '../queries';
 import { useState } from 'react';
 import UpcomingAppointments from '../components/UpcomingAppointments';
-import { useTranslation } from 'react-i18next';
+import DoctorsList from '../components/DoctorsList';
 
 const PatientHomePage = () => {
   const insets = useSafeAreaInsets();
-  const { t } = useTranslation();
 
   const [selectedSpecialization, setSelectedSpecialization] = useState(1);
-  const { data: specialization } = useGetSpecializationDetails(
+  const { data: specialization, isPending } = useGetSpecializationDetails(
     selectedSpecialization,
   );
+
+  const renderItems = [
+    {
+      label: 'heading',
+      component: <Heading />,
+    },
+    {
+      label: 'upcoming-appointments',
+      component: <UpcomingAppointments />,
+    },
+    {
+      label: 'specializations',
+      component: (
+        <Specializations
+          selected={selectedSpecialization}
+          onSelect={setSelectedSpecialization}
+        />
+      ),
+    },
+    {
+      label: 'doctors-list',
+      component: (
+        <DoctorsList
+          doctors={specialization?.doctors ?? []}
+          isPending={isPending}
+        />
+      ),
+    },
+  ] as const;
 
   return (
     <View
@@ -24,30 +51,10 @@ const PatientHomePage = () => {
       style={{ paddingTop: insets.top + 8 }}
     >
       <FlashList
-        data={specialization?.doctors}
+        data={renderItems}
+        keyExtractor={(item) => item.label}
+        renderItem={({ item }) => item.component}
         showsVerticalScrollIndicator={false}
-        numColumns={2}
-        ListHeaderComponent={() => (
-          <>
-            <Heading />
-            <UpcomingAppointments />
-            <Specializations
-              selected={selectedSpecialization}
-              onSelect={setSelectedSpecialization}
-            />
-          </>
-        )}
-        renderItem={({ item, index }) => (
-          <View className={`${index % 2 === 0 ? 'pr-1' : 'pl-1'}`}>
-            <DoctorCard doctor={item} />
-          </View>
-        )}
-        ListFooterComponent={() => <View className="h-12" />}
-        ListEmptyComponent={() => (
-          <View className="flex-row justify-center items-center py-12">
-            <Text className="text-text-primary">{t('home.emptyDoctors')}</Text>
-          </View>
-        )}
       />
     </View>
   );

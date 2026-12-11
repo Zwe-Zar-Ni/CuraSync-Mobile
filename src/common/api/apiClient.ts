@@ -119,6 +119,7 @@ httpClient.interceptors.response.use(
 
     if (!isUnauthorized) {
       toast.error(response?.data?.message ?? 'Something went wrong');
+      console.log('Error - ', response?.data ?? response);
     }
     return Promise.reject(response ?? error);
   },

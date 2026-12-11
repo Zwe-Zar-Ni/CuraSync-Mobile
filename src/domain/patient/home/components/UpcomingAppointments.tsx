@@ -2,12 +2,13 @@ import { View, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useGetUpcomingAppointments } from '../queries';
 import PatientAppointmentCard from '@/shared/components/PatientAppointmentCard';
+import AppointmentsLoader from './loaders/AppointmentsLoader';
 
 const UpcomingAppointments = () => {
   const { t } = useTranslation();
-  const { data } = useGetUpcomingAppointments();
+  const { data, isPending } = useGetUpcomingAppointments();
 
-  if (!data) {
+  if (!isPending && (!data || data.length === 0)) {
     return null;
   }
 
@@ -16,9 +17,15 @@ const UpcomingAppointments = () => {
       <Text className="text-text-primary text-xl font-semibold">
         {t('home.upcomingAppointments')}
       </Text>
-      {data.map((app) => (
-        <PatientAppointmentCard appointment={app} key={app.id} />
-      ))}
+      {isPending ? (
+        <View>
+          <AppointmentsLoader />
+        </View>
+      ) : (
+        data.map((app) => (
+          <PatientAppointmentCard appointment={app} key={app.id} />
+        ))
+      )}
     </View>
   );
 };

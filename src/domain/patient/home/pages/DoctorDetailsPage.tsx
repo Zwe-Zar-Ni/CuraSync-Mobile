@@ -8,6 +8,8 @@ import useTheme from '@/common/hooks/useTheme';
 import Button from '@/shared/components/Button';
 import DoctorProfileImage from '@/shared/components/DoctorProfileImage';
 import { useTranslation } from 'react-i18next';
+import ErrorIndicator from '@/shared/components/ErrorIndicator';
+import DoctorDetailsLoader from '../components/loaders/DoctorDetailsLoader';
 
 const DoctorDetailsPage = () => {
   const { id } = useLocalSearchParams();
@@ -15,10 +17,18 @@ const DoctorDetailsPage = () => {
   const { text } = useTheme();
   const { t } = useTranslation();
 
-  const { data: doctor } = useGetDoctorDetails(Number(id));
+  const { data: doctor, isPending } = useGetDoctorDetails(Number(id));
+
+  if (isPending) {
+    return (
+      <View className="flex-1 bg-background px-3 pt-16">
+        <DoctorDetailsLoader />
+      </View>
+    );
+  }
 
   if (!doctor) {
-    return null;
+    return <ErrorIndicator title="Doctor Not Found." />;
   }
 
   return (
